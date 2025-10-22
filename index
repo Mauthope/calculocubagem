@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculadoras</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #4e73df, #1cc88a);
+      color: #fff;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      color: #4e73df;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 500;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.3rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    input:focus, select:focus {
+      border-color: #4e73df;
+      box-shadow: 0 0 5px rgba(78,115,223,0.3);
+    }
+    button {
+      margin-top: 1.2rem;
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1cc88a, #4e73df);
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+    .resultado {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #333;
+      font-size: 1rem;
+      background: #f8f9fc;
+      padding: 0.8rem;
+      border-radius: 8px;
+      text-align: center;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <header>📊 Calculadoras Inteligentes</header>
+  <main>
+    <!-- Tempo - m/min -->
+    <div class="card">
+      <h2>🖨️ Tempo - m/min</h2>
+      <label for="erImpressao">ER (m/min)</label>
+      <input type="number" id="erImpressao" step="any">
+      <label for="corteImpressao">Corte (m)</label>
+      <input type="number" id="corteImpressao" step="any">
+      <label for="pesoImpressao">Peso (g)</label>
+      <input type="number" id="pesoImpressao" step="any">
+      <button onclick="calcularImpressao()">Calcular</button>
+      <div class="resultado" id="resultadoImpressao"></div>
+    </div>
+
+    <!-- Tempo - Pc/min -->
+    <div class="card">
+      <h2>✂️ Tempo - Pc/min</h2>
+      <label for="erAcabamento">ER (Pc/min)</label>
+      <input type="number" id="erAcabamento" step="any">
+      <label for="pesoAcabamento">Peso (g)</label>
+      <input type="number" id="pesoAcabamento" step="any">
+      <button onclick="calcularAcabamento()">Calcular</button>
+      <div class="resultado" id="resultadoAcabamento"></div>
+    </div>
+
+    <!-- Resíduo Tarja -->
+    <div class="card">
+      <h2>♻️ Resíduo Tarja</h2>
+      <label for="corteResiduo">Largura Corte</label>
+      <input type="number" id="corteResiduo" step="any">
+      <button onclick="calcularResiduo()">Calcular</button>
+      <div class="resultado" id="resultadoResiduo"></div>
+    </div>
+
+    <!-- Capa de Fardo -->
+    <div class="card">
+      <h2>📦 Capa de Fardo</h2>
+      <label for="comprimentoCapa">Comprimento (m)</label>
+      <input type="number" id="comprimentoCapa" step="any">
+      <label for="quantidadeFardo">Quantidade do Fardo</label>
+      <input type="number" id="quantidadeFardo" step="any">
+      <button onclick="calcularCapaFardo()">Calcular</button>
+      <div class="resultado" id="resultadoCapaFardo"></div>
+    </div>
+
+    <!-- Gramatura liner -->
+    <div class="card">
+      <h2>📏 Gramatura liner</h2>
+      <label for="larguraGramatura">Largura (cm)</label>
+      <input type="number" id="larguraGramatura" step="0.01">
+      <label for="espessuraGramatura">Espessura (mm)</label>
+      <input type="number" id="espessuraGramatura" step="0.001">
+      <button onclick="calcularGramatura()">Calcular</button>
+      <div class="resultado" id="resultadoGramatura"></div>
+    </div>
+
+    <!-- Peso -->
+    <div class="card">
+      <h2>⚖️ Calculadora de Peso</h2>
+      <label for="larguraPeso">Largura (m)</label>
+      <input type="number" id="larguraPeso" step="0.01">
+
+      <label for="cortePeso">Corte (m)</label>
+      <input type="number" id="cortePeso" step="0.01">
+
+      <label for="tipoCalculo">Tipo de cálculo</label>
+      <select id="tipoCalculo">
+        <option value="gramatura">Gramatura (g/m²)</option>
+        <option value="espessura">Espessura + Densidade</option>
+      </select>
+
+      <div id="divGramatura">
+        <label for="gramaturaPeso">Gramatura (g/m²)</label>
+        <input type="number" id="gramaturaPeso" step="0.01">
+      </div>
+
+      <div id="divEspessura" style="display:none;">
+        <label for="espessuraPeso">Espessura (mm)</label>
+        <input type="number" id="espessuraPeso" step="0.001">
+        <label for="densidadePeso">Densidade (g/cm³)</label>
+        <input type="number" id="densidadePeso" step="0.001" value="0.922">
+      </div>
+
+      <label for="tipoFilme">Tipo de filme</label>
+      <select id="tipoFilme">
+        <option value="plano">Plano</option>
+        <option value="tubular">Tubular</option>
+      </select>
+
+      <button onclick="calcularPeso()">Calcular</button>
+      <div class="resultado" id="resultadoPeso"></div>
+    </div>
+
+  </main>
+
+  <script>
+    // Mostrar campos de gramatura ou espessura
+    document.getElementById('tipoCalculo').addEventListener('change', function() {
+      const tipo = this.value;
+      document.getElementById('divGramatura').style.display = tipo === 'gramatura' ? 'block' : 'none';
+      document.getElementById('divEspessura').style.display = tipo === 'espessura' ? 'block' : 'none';
+    });
+
+    // Impressão
+    function calcularImpressao() {
+      const er = parseFloat(document.getElementById('erImpressao').value);
+      const corte = parseFloat(document.getElementById('corteImpressao').value);
+      const peso = parseFloat(document.getElementById('pesoImpressao').value);
+      if (er > 0 && corte > 0 && peso > 0) {
+        const resultado = (1000 / (((er / corte) / 1000) * peso)) / 60;
+        document.getElementById('resultadoImpressao').innerText = `Resultado: ${resultado.toFixed(2)} horas`;
+      } else {
+        document.getElementById('resultadoImpressao').innerText = 'Preencha todos os campos corretamente.';
+      }
+    }
+
+    // Acabamento
+    function calcularAcabamento() {
+      const er = parseFloat(document.getElementById('erAcabamento').value);
+      const peso = parseFloat(document.getElementById('pesoAcabamento').value);
+      if (er > 0 && peso > 0) {
+        const resultado = (1000 / ((er * peso) / 1000)) / 60;
+        document.getElementById('resultadoAcabamento').innerText = `Resultado: ${resultado.toFixed(2)} horas`;
+      } else {
+        document.getElementById('resultadoAcabamento').innerText = 'Preencha todos os campos corretamente.';
+      }
+    }
+
+    // Resíduo Tarja
+    function calcularResiduo() {
+      const corte = parseFloat(document.getElementById('corteResiduo').value);
+      if (corte > 0) {
+        const x = Math.floor(65 / corte);
+        const resultado = (100 - (x * corte * 100 / 65));
+        document.getElementById('resultadoResiduo').innerText = `Resultado: ${resultado.toFixed(2)} % (x = ${x})`;
+      } else {
+        document.getElementById('resultadoResiduo').innerText = 'Informe um valor de corte válido.';
+      }
+    }
+
+    // Capa de Fardo
+    function calcularCapaFardo() {
+      const comprimento = parseFloat(document.getElementById('comprimentoCapa').value);
+      const quantidade = parseFloat(document.getElementById('quantidadeFardo').value);
+      if (isNaN(comprimento) || isNaN(quantidade) || comprimento <= 0 || quantidade <= 0) {
+        document.getElementById('resultadoCapaFardo').innerText = 'Informe os valores corretamente.';
+        return;
+      }
+      const raw = (1.3 * 2 * 0.08 * 0.922 * (comprimento + 0.1)) / quantidade;
+      const arredondado = Math.ceil(raw);
+      document.getElementById('resultadoCapaFardo').innerText =
+        `Resultado exato: ${raw.toFixed(6)}
+Arredondado para cima: ${arredondado}`;
+    }
+
+    // Gramatura
+    function calcularGramatura() {
+      const densidade = 0.922;
+      const largura = parseFloat(document.getElementById("larguraGramatura").value);
+      const espessura = parseFloat(document.getElementById("espessuraGramatura").value);
+      if (isNaN(largura) || isNaN(espessura) || largura <= 0 || espessura <= 0) {
+        document.getElementById("resultadoGramatura").innerText = "⚠️ Informe valores válidos!";
+        return;
+      }
+      const gramatura = espessura * 1000 * densidade;
+      const pesoLinear = gramatura * (largura / 100);
+      document.getElementById("resultadoGramatura").innerHTML = 
+        `📏 Gramatura: ${gramatura.toFixed(2)} g/m²
+⚖️ Peso por metro linear: ${pesoLinear.toFixed(2)} g/m`;
+    }
+
+    // Peso
+    function calcularPeso() {
+      const largura = parseFloat(document.getElementById("larguraPeso").value);
+      const corte = parseFloat(document.getElementById("cortePeso").value);
+      const tipoCalculo = document.getElementById("tipoCalculo").value;
+      const tipoFilme = document.getElementById("tipoFilme").value;
+
+      if (isNaN(largura) || isNaN(corte) || largura <= 0 || corte <= 0) {
+        document.getElementById("resultadoPeso").innerText = "⚠️ Informe largura e corte válidos!";
+        return;
+      }
+
+      let peso = 0;
+      if (tipoCalculo === "gramatura") {
+        const gramatura = parseFloat(document.getElementById("gramaturaPeso").value);
+        if (isNaN(gramatura) || gramatura <= 0) {
+          document.getElementById("resultadoPeso").innerText = "⚠️ Informe gramatura válida!";
+          return;
+        }
+        peso = largura * corte * gramatura;
+      } else {
+        const espessura = parseFloat(document.getElementById("espessuraPeso").value);
+        const densidade = parseFloat(document.getElementById("densidadePeso").value);
+        if (isNaN(espessura) || espessura <= 0 || isNaN(densidade) || densidade <= 0) {
+          document.getElementById("resultadoPeso").innerText = "⚠️ Informe espessura e densidade válidos!";
+          return;
+        }
+        peso = largura * corte * espessura * densidade;
+      }
+
+      if (tipoFilme === "tubular") peso *= 2;
+
+      let pesoKg = peso / 1000;
+      document.getElementById("resultadoPeso").innerText = `Peso: ${peso.toFixed(2)} g (${pesoKg.toFixed(2)} kg)`;
+    }
+  </script>
+</body>
+</html>
